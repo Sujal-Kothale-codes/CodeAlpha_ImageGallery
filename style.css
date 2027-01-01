@@ -1,0 +1,27 @@
+body { font-family: sans-serif; text-align: center; background: #222; color: white; }
+
+button { padding: 8px 16px; margin: 4px; border: none; border-radius: 6px; cursor: pointer; }
+
+/* Fits as many columns as the screen allows */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+
+.gallery img { width: 100%; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+.gallery img:hover { transform: scale(1.05); }
+
+/* Hidden until a photo is clicked */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#bigImage { max-width: 90%; max-height: 70%; }
